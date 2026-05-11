@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Brasil</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <span class="header-flag">🇧🇷</span>
+          <h1>Dashboard Brasil</h1>
+        </div>
+        <span class="header-source">
+          Dados via <a href="https://brasilapi.com.br" target="_blank">BrasilAPI</a>
+        </span>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- CÂMBIO -->
+      <section class="section">
+        <h2 class="section-title">Câmbio</h2>
+        <div class="cambio-controls">
+          <label for="cambio-data">Data de referência</label>
+          <input type="date" id="cambio-data" />
+          <button id="cambio-btn">Consultar</button>
+        </div>
+        <div class="cards-grid" id="cambio-grid">
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+        </div>
+        <p class="error hidden" id="cambio-error"></p>
+      </section>
+
+      <!-- TAXAS -->
+      <section class="section">
+        <h2 class="section-title">Taxas de Juros</h2>
+        <div class="cards-grid" id="taxas-grid">
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+          <div class="card skeleton"></div>
+        </div>
+        <p class="error hidden" id="taxas-error"></p>
+      </section>
+
+      <!-- FERIADOS -->
+      <section class="section">
+        <h2 class="section-title">Feriados Nacionais</h2>
+        <div class="feriados-controls">
+          <label for="feriados-ano">Ano</label>
+          <select id="feriados-ano"></select>
+          <button id="feriados-btn">Consultar</button>
+        </div>
+        <div id="feriados-list" class="feriados-list">
+          <div class="feriado-item skeleton"></div>
+          <div class="feriado-item skeleton"></div>
+          <div class="feriado-item skeleton"></div>
+        </div>
+        <p class="error hidden" id="feriados-error"></p>
+      </section>
+
+      <!-- CEP -->
+      <section class="section">
+        <h2 class="section-title">Consulta de CEP</h2>
+        <div class="cep-controls">
+          <input
+            type="text"
+            id="cep-input"
+            placeholder="Digite o CEP (ex: 01310100)"
+            maxlength="9"
+          />
+          <button id="cep-btn">Buscar</button>
+        </div>
+        <p class="cep-hint">Digite 8 dígitos numéricos</p>
+        <div id="cep-result" class="cep-result hidden"></div>
+        <p class="error hidden" id="cep-error"></p>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Feito com <a href="https://brasilapi.com.br" target="_blank">BrasilAPI</a>
+      &mdash; dados públicos e gratuitos
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
