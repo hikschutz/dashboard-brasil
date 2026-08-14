@@ -24,10 +24,10 @@ function hideError(id) {
 // ---------- CÂMBIO ----------
 
 const MOEDAS = [
-  { par: 'USD-BRL', label: 'Dólar', simbolo: 'USD' },
-  { par: 'EUR-BRL', label: 'Euro', simbolo: 'EUR' },
-  { par: 'GBP-BRL', label: 'Libra', simbolo: 'GBP' },
-  { par: 'ARS-BRL', label: 'Peso Arg.', simbolo: 'ARS' },
+  { codigo: 'USD', label: 'Dólar', simbolo: 'USD' },
+  { codigo: 'EUR', label: 'Euro', simbolo: 'EUR' },
+  { codigo: 'GBP', label: 'Libra', simbolo: 'GBP' },
+  { codigo: 'JPY', label: 'Iene', simbolo: 'JPY' },
 ];
 
 async function carregarCambio(data) {
@@ -38,7 +38,7 @@ async function carregarCambio(data) {
 
   const resultados = await Promise.allSettled(
     MOEDAS.map((m) =>
-      fetch(`${API}/api/cambio/v1/cotacao/${m.par}/${data}`).then((r) => {
+      fetch(`${API}/api/cambio/v1/cotacao/${m.codigo}/${data}`).then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
       })
@@ -54,9 +54,10 @@ async function carregarCambio(data) {
     const card = document.createElement('div');
     card.className = 'card';
 
-    if (res.status === 'fulfilled' && res.value.length > 0) {
-      const cotacao = res.value[res.value.length - 1];
-      const valor = parseFloat(cotacao.cotacaoVenda || cotacao.cotacaoCompra || 0);
+    if (res.status === 'fulfilled' && res.value.cotacoes && res.value.cotacoes.length > 0) {
+      const cotacoes = res.value.cotacoes;
+      const ultima = cotacoes[cotacoes.length - 1];
+      const valor = parseFloat(ultima.cotacao_venda || ultima.cotacao_compra || 0);
       card.innerHTML = `
         <div class="card-label">${moeda.label} (${moeda.simbolo})</div>
         <div class="card-value">R$ ${valor.toFixed(4)}</div>
